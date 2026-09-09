@@ -1,4 +1,5 @@
 import Contact from '../models/Contact.js';
+import { sendContactEmail, sendConfirmationEmail } from '../services/emailService.js';
 
 // In-memory cache to detect duplicate submissions within 60 seconds
 const recentSubmissions = new Map();
@@ -48,14 +49,25 @@ export const createContact = async (req, res, next) => {
       message
     });
 
-    await contact.save();
-    console.log(`Contact message saved successfully from email: ${email}`);
+    const savedContact = await contact.save();
+    console.log(`✅ [MongoDB] Contact message saved successfully with ID: ${savedContact._id} from email: ${email}`);
+
+    // 4. Send email notification to ravularahulreddy2002@gmail.com (asynchronous/non-blocking for UI responsiveness)
+    sendContactEmail({ name, email, subject, message }).catch((err) => {
+      console.error('Error in sendContactEmail execution:', err);
+    });
+
+    // 5. Send auto-reply confirmation email to visitor
+    sendConfirmationEmail({ name, email, subject }).catch((err) => {
+      console.warn('Error sending auto-reply:', err);
+    });
 
     return res.status(201).json({
       success: true,
-      message: 'Message sent successfully.'
+      message: 'Thank you! Your message has been sent and saved successfully.'
     });
   } catch (error) {
     next(error);
   }
 };
+
