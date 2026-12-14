@@ -5,6 +5,7 @@ interface SectionHeaderProps {
   title: string;
   subtitle?: string;
   align?: "left" | "center";
+  eyebrowLabel?: string;
 }
 
 export const SectionHeader: React.FC<SectionHeaderProps> = ({
@@ -12,6 +13,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
   title,
   subtitle,
   align = "left",
+  eyebrowLabel,
 }) => {
   const isCenter = align === "center";
 
@@ -21,11 +23,11 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
         isCenter ? "align-center" : "align-left"
       }`}
     >
-      <span className="section-eyebrow">
-        <span>{number}</span>
-        <span aria-hidden="true">/</span>
-        <span>SECTION</span>
-      </span>
+      <div className="section-eyebrow">
+        <span className="section-eyebrow-num">{number}</span>
+        <span className="section-eyebrow-rule" aria-hidden="true" />
+        <span className="section-eyebrow-label">{eyebrowLabel ?? "Overview"}</span>
+      </div>
       <h2 className="section-title">{title}</h2>
       {subtitle && <p className="section-subtitle">{subtitle}</p>}
     </div>

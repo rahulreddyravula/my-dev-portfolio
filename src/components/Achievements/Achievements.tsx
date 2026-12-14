@@ -23,6 +23,7 @@ export const Achievements: React.FC = () => {
       <div className="section-container">
         <SectionHeader
           number="09"
+          eyebrowLabel="Impact"
           title="Achievements & Metrics"
           subtitle="Key project deliveries, architectural improvements, and corporate milestones."
         />

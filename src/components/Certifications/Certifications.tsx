@@ -10,6 +10,7 @@ export const Certifications: React.FC = () => {
       <div className="section-container">
         <SectionHeader
           number="08"
+          eyebrowLabel="Credentials"
           title="Professional Certifications"
           subtitle="Specialized industry courses and technical program achievements."
         />

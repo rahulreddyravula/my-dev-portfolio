@@ -64,26 +64,41 @@ export const Projects: React.FC<ProjectsProps> = ({ selectedProject, setSelected
               <span />
             </div>
             <span className="mockup-url">pudami-stores.app</span>
+            <span className="font-mono" style={{ fontSize: "0.62rem", color: "#34d399" }}>
+              ● LIVE
+            </span>
           </div>
           <div className="mockup-canvas">
             <div className="mockup-ui-row">
               <div className="mockup-tile">
                 <span className="mockup-pill mockup-pill-indigo">Catalog</span>
-                <Search size={14} className="text-accent" />
-                <div className="mockup-bar" />
-                <div className="mockup-bar mockup-bar-short" />
+                <div style={{ display: "flex", alignItems: "center", gap: "0.35rem", color: "var(--text-primary)", fontSize: "0.72rem", fontWeight: 600 }}>
+                  <Search size={13} className="text-accent" />
+                  <span>Live Filter</span>
+                </div>
+                <span className="font-mono" style={{ fontSize: "0.62rem", color: "var(--text-muted)" }}>
+                  Instant query
+                </span>
               </div>
               <div className="mockup-tile">
                 <span className="mockup-pill">Cart Engine</span>
-                <ShoppingBag size={14} className="text-accent" />
-                <div className="mockup-bar" />
-                <div className="mockup-bar mockup-bar-short" />
+                <div style={{ display: "flex", alignItems: "center", gap: "0.35rem", color: "var(--text-primary)", fontSize: "0.72rem", fontWeight: 600 }}>
+                  <ShoppingBag size={13} className="text-accent" />
+                  <span>Redux Sync</span>
+                </div>
+                <span className="font-mono" style={{ fontSize: "0.62rem", color: "var(--text-muted)" }}>
+                  Guest + User
+                </span>
               </div>
               <div className="mockup-tile">
-                <span className="mockup-pill mockup-pill-indigo">Stripe</span>
-                <CreditCard size={14} className="text-accent" />
-                <div className="mockup-bar" />
-                <div className="mockup-bar mockup-bar-short" />
+                <span className="mockup-pill mockup-pill-indigo">Checkout</span>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.35rem", color: "var(--text-primary)", fontSize: "0.72rem", fontWeight: 600 }}>
+                  <CreditCard size={13} className="text-accent" />
+                  <span>Stripe API</span>
+                </div>
+                <span className="font-mono" style={{ fontSize: "0.62rem", color: "var(--text-muted)" }}>
+                  Webhooks
+                </span>
               </div>
             </div>
             <div className="mockup-caption-bar">
@@ -91,7 +106,7 @@ export const Projects: React.FC<ProjectsProps> = ({ selectedProject, setSelected
                 Pudami Stores · E-Commerce
               </span>
               <span className="font-mono text-accent" style={{ fontSize: "0.66rem" }}>
-                REDUX + JWT + STRIPE
+                +40% FASTER UI
               </span>
             </div>
           </div>
@@ -108,26 +123,41 @@ export const Projects: React.FC<ProjectsProps> = ({ selectedProject, setSelected
             <span />
           </div>
           <span className="mockup-url">medstaff-portal.app</span>
+          <span className="font-mono" style={{ fontSize: "0.62rem", color: "#34d399" }}>
+            ● SECURED
+          </span>
         </div>
         <div className="mockup-canvas">
           <div className="mockup-ui-row">
             <div className="mockup-tile">
               <span className="mockup-pill">RBAC</span>
-              <Users size={14} className="text-accent" />
-              <div className="mockup-bar" />
-              <div className="mockup-bar mockup-bar-short" />
+              <div style={{ display: "flex", alignItems: "center", gap: "0.35rem", color: "var(--text-primary)", fontSize: "0.72rem", fontWeight: 600 }}>
+                <Users size={13} className="text-accent" />
+                <span>3 Portals</span>
+              </div>
+              <span className="font-mono" style={{ fontSize: "0.62rem", color: "var(--text-muted)" }}>
+                JWT Claims
+              </span>
             </div>
             <div className="mockup-tile">
               <span className="mockup-pill mockup-pill-indigo">Schedule</span>
-              <CalendarClock size={14} className="text-accent" />
-              <div className="mockup-bar" />
-              <div className="mockup-bar mockup-bar-short" />
+              <div style={{ display: "flex", alignItems: "center", gap: "0.35rem", color: "var(--text-primary)", fontSize: "0.72rem", fontWeight: 600 }}>
+                <CalendarClock size={13} className="text-accent" />
+                <span>Slot Matrix</span>
+              </div>
+              <span className="font-mono" style={{ fontSize: "0.62rem", color: "var(--text-muted)" }}>
+                Conflict Guard
+              </span>
             </div>
             <div className="mockup-tile">
               <span className="mockup-pill">EHR View</span>
-              <Stethoscope size={14} className="text-accent" />
-              <div className="mockup-bar" />
-              <div className="mockup-bar mockup-bar-short" />
+              <div style={{ display: "flex", alignItems: "center", gap: "0.35rem", color: "var(--text-primary)", fontSize: "0.72rem", fontWeight: 600 }}>
+                <Stethoscope size={13} className="text-accent" />
+                <span>Visit Logs</span>
+              </div>
+              <span className="font-mono" style={{ fontSize: "0.62rem", color: "var(--text-muted)" }}>
+                Axios Layer
+              </span>
             </div>
           </div>
           <div className="mockup-caption-bar">
@@ -135,7 +165,7 @@ export const Projects: React.FC<ProjectsProps> = ({ selectedProject, setSelected
               Medical Staff · Hospital Portal
             </span>
             <span className="font-mono text-accent" style={{ fontSize: "0.66rem" }}>
-              ROLE ROUTER + AXIOS
+              ROUTE CODE-SPLIT
             </span>
           </div>
         </div>
@@ -148,6 +178,7 @@ export const Projects: React.FC<ProjectsProps> = ({ selectedProject, setSelected
       <div className="section-container">
         <SectionHeader
           number="04"
+          eyebrowLabel="Selected Work"
           title="Featured Work & Projects"
           subtitle="Detailed architectures and code contributions for systems I have designed."
         />
@@ -225,7 +256,7 @@ export const Projects: React.FC<ProjectsProps> = ({ selectedProject, setSelected
               >
                 <div className="modal-topbar">
                   <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexWrap: "wrap" }}>
-                    <span className="badge badge-outline font-mono" style={{ borderColor: "rgba(34, 211, 238, 0.35)", color: "var(--accent-primary)" }}>
+                    <span className="badge badge-outline font-mono" style={{ borderColor: "rgba(56, 189, 248, 0.35)", color: "var(--accent-primary)" }}>
                       CASE STUDY
                     </span>
                     <span className="font-mono text-muted" style={{ fontSize: "0.78rem" }}>

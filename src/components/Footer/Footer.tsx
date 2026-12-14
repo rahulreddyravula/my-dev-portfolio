@@ -7,6 +7,14 @@ interface FooterProps {
   onLogoClick: () => void;
 }
 
+const FOOTER_LINKS = [
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Experience", href: "#experience" },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
+];
+
 export const Footer: React.FC<FooterProps> = ({ onLogoClick }) => {
   const scrollToTop = () => {
     window.scrollTo({
@@ -24,15 +32,25 @@ export const Footer: React.FC<FooterProps> = ({ onLogoClick }) => {
               type="button"
               className="nav-logo"
               onClick={onLogoClick}
-              aria-label="Rahul Reddy — Scroll or open developer console"
+              aria-label="Rahul Reddy — Home and developer console shortcut"
             >
               <span className="nav-logo-mark">RR</span>
               <span>Rahul Reddy</span>
             </button>
-            <p className="font-mono text-accent" style={{ fontSize: "0.8rem" }}>
-              {personalInfo.role}
+            <p className="font-mono text-muted" style={{ fontSize: "0.78rem" }}>
+              {personalInfo.role} · {personalInfo.location}
             </p>
           </div>
+
+          <nav aria-label="Footer quick links">
+            <ul className="footer-nav-links">
+              {FOOTER_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <div className="footer-actions">
             <a

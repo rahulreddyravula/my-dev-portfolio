@@ -1,5 +1,5 @@
 import React from "react";
-import { Mail, ArrowDown, FileDown, Eye, ShieldCheck, Cpu, Globe, Layout } from "lucide-react";
+import { Mail, ArrowDown, ArrowRight, FileDown, ShieldCheck, Cpu, Globe, Layout } from "lucide-react";
 import { motion } from "framer-motion";
 import { Github, Linkedin } from "../UI/BrandIcons";
 import { personalInfo } from "../../data/portfolioData";
@@ -10,7 +10,7 @@ const TECH_NODES = [
     title: "React.js",
     subtitle: "COMPONENT SYSTEM",
     desc: "Declarative, modular UI architecture with reusable components.",
-    icon: <Layout size={18} style={{ color: "#22d3ee" }} aria-hidden="true" />,
+    icon: <Layout size={18} style={{ color: "#38bdf8" }} aria-hidden="true" />,
     className: "tech-card-react",
   },
   {
@@ -43,7 +43,7 @@ export const Hero: React.FC = () => {
   const handleScrollToProjects = () => {
     const projectsSection = document.getElementById("projects");
     if (projectsSection) {
-      const offset = 72;
+      const offset = 76;
       const top = projectsSection.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: "smooth" });
     }
@@ -85,7 +85,7 @@ export const Hero: React.FC = () => {
             </motion.div>
 
             <motion.div variants={itemVariants} style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-              <span className="hero-role-eyebrow">Frontend Engineer</span>
+              <span className="hero-role-eyebrow">React.js Frontend Engineer</span>
               <h1 className="hero-title">
                 Ravula
                 <br />
@@ -97,6 +97,19 @@ export const Hero: React.FC = () => {
               {personalInfo.tagline}
             </motion.p>
 
+            <motion.div variants={itemVariants} className="hero-buttons-container">
+              <button type="button" onClick={handleScrollToProjects} className="btn btn-primary font-mono">
+                View Case Studies <ArrowRight size={16} aria-hidden="true" />
+              </button>
+              <a
+                href="/ravularahulreddy.pdf"
+                download="Ravula_Rahul_Reddy_Resume.pdf"
+                className="btn btn-secondary font-mono"
+              >
+                <FileDown size={16} aria-hidden="true" /> Resume PDF
+              </a>
+            </motion.div>
+
             <motion.div variants={itemVariants} className="hero-metrics-strip">
               <div className="hero-metric-item">
                 <span className="hero-metric-value">{personalInfo.experienceYears} Yrs</span>
@@ -107,22 +120,9 @@ export const Hero: React.FC = () => {
                 <span className="hero-metric-label">Strict Type Safety</span>
               </div>
               <div className="hero-metric-item">
-                <span className="hero-metric-value">Full-Stack</span>
-                <span className="hero-metric-label">REST &amp; State Sync</span>
+                <span className="hero-metric-value">REST + JWT</span>
+                <span className="hero-metric-label">Full-Stack Sync</span>
               </div>
-            </motion.div>
-
-            <motion.div variants={itemVariants} className="hero-buttons-container">
-              <button type="button" onClick={handleScrollToProjects} className="btn btn-accent font-mono">
-                <Eye size={16} aria-hidden="true" /> View My Work
-              </button>
-              <a
-                href="/ravularahulreddy.pdf"
-                download="Ravula_Rahul_Reddy_Resume.pdf"
-                className="btn btn-secondary font-mono"
-              >
-                <FileDown size={16} aria-hidden="true" /> Download Resume
-              </a>
             </motion.div>
 
             <motion.div variants={itemVariants} className="hero-connect-container">
@@ -161,7 +161,7 @@ export const Hero: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
             className="hero-stack-panel"
           >
             <div className="hero-stack-panel-header">
@@ -190,7 +190,7 @@ export const Hero: React.FC = () => {
 
             <div className="hero-stack-footer">
               <span>BASE: {personalInfo.location}</span>
-              <span className="text-accent">READY FOR PRODUCTION</span>
+              <span className="text-accent">PRODUCTION READY</span>
             </div>
           </motion.div>
         </div>

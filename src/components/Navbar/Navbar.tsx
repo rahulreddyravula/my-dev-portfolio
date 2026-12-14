@@ -3,7 +3,6 @@ import {
   Menu,
   X,
   ArrowUpRight,
-  ChevronRight,
   Mail,
   FileDown,
   User,
@@ -27,13 +26,13 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { label: "About", sub: "Philosophy & Core Skills", id: "about", icon: User },
-  { label: "Skills", sub: "Tech Stack & Tooling", id: "skills", icon: Layers },
-  { label: "Experience", sub: "Work History & Impact", id: "experience", icon: Briefcase },
-  { label: "Projects", sub: "Featured Case Studies", id: "projects", icon: FolderGit2 },
-  { label: "Education", sub: "Academic Background", id: "education", icon: GraduationCap },
-  { label: "Certifications", sub: "Courses & Milestones", id: "certifications", icon: Award },
-  { label: "Contact", sub: "Direct Message & Links", id: "contact", icon: MessageSquare },
+  { label: "About", num: "01", id: "about", icon: User },
+  { label: "Skills", num: "02", id: "skills", icon: Layers },
+  { label: "Experience", num: "03", id: "experience", icon: Briefcase },
+  { label: "Projects", num: "04", id: "projects", icon: FolderGit2 },
+  { label: "Education", num: "07", id: "education", icon: GraduationCap },
+  { label: "Certifications", num: "08", id: "certifications", icon: Award },
+  { label: "Contact", num: "10", id: "contact", icon: MessageSquare },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -200,7 +199,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: 0.18 }}
             onClick={() => setIsMobileMenuOpen(false)}
           >
             <motion.aside
@@ -209,21 +208,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               role="dialog"
               aria-modal="true"
               aria-label="Navigation menu"
-              initial={{ x: "100%", opacity: 0.85 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: "100%", opacity: 0.85 }}
-              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.98 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
             >
               <div className="mobile-drawer-header">
-                <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                <div className="mobile-drawer-identity">
                   <span className="nav-logo-mark">RR</span>
-                  <div>
-                    <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text-primary)", lineHeight: 1.2 }}>
-                      {personalInfo.name}
-                    </div>
-                    <div className="font-mono" style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>
-                      {personalInfo.role}
+                  <div style={{ minWidth: 0 }}>
+                    <div className="mobile-drawer-name">{personalInfo.name}</div>
+                    <div className="mobile-drawer-role">
+                      <span className="dot-pulse" aria-hidden="true" />
+                      <span>Available · {personalInfo.experienceYears} Yrs React.js</span>
                     </div>
                   </div>
                 </div>
@@ -239,19 +237,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
 
               <div className="mobile-drawer-body">
-                <div className="mobile-drawer-status">
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem" }}>
-                    <span className="dot-pulse" aria-hidden="true" />
-                    <span>Open to Frontend Roles</span>
-                  </span>
-                  <span style={{ opacity: 0.8 }}>{personalInfo.experienceYears} Yrs</span>
-                </div>
-
                 <nav aria-label="Mobile navigation">
-                  <div className="mobile-drawer-section-label">
-                    <span>Menu</span>
-                    <span>ESC</span>
-                  </div>
+                  <div className="mobile-drawer-section-label">Navigate</div>
                   <ul className="mobile-nav">
                     {NAV_ITEMS.map((item, idx) => {
                       const Icon = item.icon;
@@ -259,9 +246,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                       return (
                         <motion.li
                           key={item.id}
-                          initial={{ opacity: 0, x: 10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ duration: 0.2, delay: 0.04 + idx * 0.025 }}
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.18, delay: 0.03 + idx * 0.02 }}
                         >
                           <a
                             href={`#${item.id}`}
@@ -273,16 +260,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                               <span className="mobile-nav-icon-box">
                                 <Icon size={15} aria-hidden="true" />
                               </span>
-                              <span className="mobile-nav-link-text">
-                                <span>{item.label}</span>
-                                <span className="mobile-nav-sub">{item.sub}</span>
-                              </span>
+                              <span>{item.label}</span>
                             </span>
-                            <ChevronRight
-                              size={16}
-                              style={{ color: isActive ? "var(--accent-primary)" : "var(--text-muted)" }}
-                              aria-hidden="true"
-                            />
+                            <span className="mobile-nav-index">{item.num}</span>
                           </a>
                         </motion.li>
                       );
@@ -292,37 +272,15 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
 
               <div className="mobile-drawer-footer">
-                <button
-                  type="button"
-                  className="mobile-drawer-quick-copy"
-                  onClick={handleCopyEmail}
-                  aria-label="Copy email address"
-                >
-                  <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                    {personalInfo.email}
-                  </span>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem", color: "var(--accent-primary)", flexShrink: 0 }}>
-                    {copiedEmail ? (
-                      <>
-                        <Check size={13} aria-hidden="true" /> Copied
-                      </>
-                    ) : (
-                      <>
-                        <Copy size={13} aria-hidden="true" /> Copy
-                      </>
-                    )}
-                  </span>
-                </button>
-
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--space-2)" }}>
+                <div className="mobile-drawer-cta-row">
                   <a
                     href="/ravularahulreddy.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-primary btn-sm font-mono"
+                    className="btn btn-drawer-primary btn-sm font-mono"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
-                    Resume <ArrowUpRight size={14} aria-hidden="true" />
+                    View Resume <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                   <a
                     href="/ravularahulreddy.pdf"
@@ -334,38 +292,56 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </a>
                 </div>
 
-                <div className="mobile-drawer-socials">
-                  <span className="font-mono" style={{ fontSize: "0.72rem", color: "var(--text-muted)" }}>
-                    {personalInfo.location}
-                  </span>
-                  <div style={{ display: "flex", gap: "var(--space-2)" }}>
+                <div className="mobile-drawer-bottom-bar">
+                  <button
+                    type="button"
+                    className="mobile-drawer-quick-copy"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                  >
+                    {copiedEmail ? (
+                      <>
+                        <Check size={13} className="text-accent" aria-hidden="true" />
+                        <span className="text-accent">Email copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={13} aria-hidden="true" />
+                        <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                          Copy email
+                        </span>
+                      </>
+                    )}
+                  </button>
+
+                  <div style={{ display: "flex", gap: "0.4rem", flexShrink: 0 }}>
                     <a
                       href={personalInfo.github}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="icon-btn-circle"
-                      style={{ width: "36px", height: "36px" }}
+                      style={{ width: "34px", height: "34px" }}
                       aria-label="GitHub Profile"
                     >
-                      <Github size={16} aria-hidden="true" />
+                      <Github size={15} aria-hidden="true" />
                     </a>
                     <a
                       href={personalInfo.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="icon-btn-circle"
-                      style={{ width: "36px", height: "36px" }}
+                      style={{ width: "34px", height: "34px" }}
                       aria-label="LinkedIn Profile"
                     >
-                      <Linkedin size={16} aria-hidden="true" />
+                      <Linkedin size={15} aria-hidden="true" />
                     </a>
                     <a
                       href={`mailto:${personalInfo.email}`}
                       className="icon-btn-circle"
-                      style={{ width: "36px", height: "36px" }}
+                      style={{ width: "34px", height: "34px" }}
                       aria-label="Send Email"
                     >
-                      <Mail size={16} aria-hidden="true" />
+                      <Mail size={15} aria-hidden="true" />
                     </a>
                   </div>
                 </div>

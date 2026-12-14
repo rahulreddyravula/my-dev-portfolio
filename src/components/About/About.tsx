@@ -43,6 +43,7 @@ export const About: React.FC = () => {
       <div className="section-container">
         <SectionHeader
           number="01"
+          eyebrowLabel="Philosophy"
           title="Turning ideas into scalable interfaces."
           subtitle="A look into my professional background and engineering philosophy."
         />

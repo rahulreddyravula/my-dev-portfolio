@@ -42,6 +42,7 @@ export const Performance: React.FC = () => {
       <div className="section-container">
         <SectionHeader
           number="06"
+          eyebrowLabel="Optimization"
           title="Built for Performance"
           subtitle="A summary of optimization strategies I apply to ensure sub-second loads and fluid UI transitions."
         />

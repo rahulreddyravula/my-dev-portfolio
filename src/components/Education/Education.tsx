@@ -10,6 +10,7 @@ export const Education: React.FC = () => {
       <div className="section-container">
         <SectionHeader
           number="07"
+          eyebrowLabel="Academic"
           title="Education History"
           subtitle="Academic background and foundational engineering training."
         />

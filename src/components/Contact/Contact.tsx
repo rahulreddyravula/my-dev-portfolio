@@ -153,6 +153,7 @@ export const Contact: React.FC = () => {
       <div className="section-container">
         <SectionHeader
           number="10"
+          eyebrowLabel="Get In Touch"
           title="Let's build something meaningful."
           subtitle="Available for React.js Frontend Engineer roles, product collaborations, and full-stack web projects."
         />
@@ -476,7 +477,7 @@ export const Contact: React.FC = () => {
                   ? "btn-success"
                   : status === "error"
                   ? "btn-error"
-                  : "btn-accent"
+                  : "btn-primary"
               }`}
               style={{ width: "100%" }}
               disabled={status === "loading"}
