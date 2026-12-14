@@ -1,5 +1,21 @@
-import React from "react";
-import { ExternalLink, ArrowRight, X, Cpu, Code2, AlertTriangle, ShieldCheck, Sparkles, Layout } from "lucide-react";
+import React, { useEffect } from "react";
+import {
+  ExternalLink,
+  ArrowRight,
+  X,
+  Cpu,
+  Code2,
+  AlertTriangle,
+  ShieldCheck,
+  Sparkles,
+  Layout,
+  ShoppingBag,
+  CreditCard,
+  Search,
+  CalendarClock,
+  Stethoscope,
+  Users,
+} from "lucide-react";
 import { Github } from "../UI/BrandIcons";
 import { motion, AnimatePresence } from "framer-motion";
 import { SectionHeader } from "../UI/SectionHeader";
@@ -12,8 +28,7 @@ interface ProjectsProps {
 }
 
 export const Projects: React.FC<ProjectsProps> = ({ selectedProject, setSelectedProject }) => {
-
-  React.useEffect(() => {
+  useEffect(() => {
     if (selectedProject) {
       document.documentElement.classList.add("modal-open");
       document.body.classList.add("modal-open");
@@ -27,36 +42,105 @@ export const Projects: React.FC<ProjectsProps> = ({ selectedProject, setSelected
     };
   }, [selectedProject]);
 
-  const getMockupContent = (mockup: string) => {
+  useEffect(() => {
+    if (!selectedProject) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedProject(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedProject, setSelectedProject]);
+
+  const renderMockupPreview = (mockup: string) => {
     if (mockup === "pudami-mockup") {
       return (
-        <div style={{ textAlign: "center" }}>
-          <span className="font-mono text-accent" style={{ fontSize: "0.75rem", display: "block" }}>
-            CART ENGINE & STRIPE
-          </span>
-          <h4 style={{ margin: "4px 0 0 0", fontSize: "1.25rem", color: "#ffffff" }}>
-            Pudami Stores
-          </h4>
-          <p style={{ margin: 0, fontSize: "0.8rem", color: "var(--text-muted)" }}>
-            Toy E-Commerce Platform
-          </p>
-        </div>
-      );
-    } else {
-      return (
-        <div style={{ textAlign: "center" }}>
-          <span className="font-mono text-accent" style={{ fontSize: "0.75rem", display: "block" }}>
-            ROLE DASHBOARDS & API
-          </span>
-          <h4 style={{ margin: "4px 0 0 0", fontSize: "1.25rem", color: "#ffffff" }}>
-            Medical Staff
-          </h4>
-          <p style={{ margin: 0, fontSize: "0.8rem", color: "var(--text-muted)" }}>
-            Healthcare Portal Scheduler
-          </p>
+        <div className="project-visual-mockup project-visual-pudami" aria-hidden="true">
+          <div className="mockup-chrome">
+            <div className="mockup-dots">
+              <span />
+              <span />
+              <span />
+            </div>
+            <span className="mockup-url">pudami-stores.app</span>
+          </div>
+          <div className="mockup-canvas">
+            <div className="mockup-ui-row">
+              <div className="mockup-tile">
+                <span className="mockup-pill mockup-pill-indigo">Catalog</span>
+                <Search size={14} className="text-accent" />
+                <div className="mockup-bar" />
+                <div className="mockup-bar mockup-bar-short" />
+              </div>
+              <div className="mockup-tile">
+                <span className="mockup-pill">Cart Engine</span>
+                <ShoppingBag size={14} className="text-accent" />
+                <div className="mockup-bar" />
+                <div className="mockup-bar mockup-bar-short" />
+              </div>
+              <div className="mockup-tile">
+                <span className="mockup-pill mockup-pill-indigo">Stripe</span>
+                <CreditCard size={14} className="text-accent" />
+                <div className="mockup-bar" />
+                <div className="mockup-bar mockup-bar-short" />
+              </div>
+            </div>
+            <div className="mockup-caption-bar">
+              <span className="font-mono" style={{ fontSize: "0.7rem", color: "var(--text-primary)", fontWeight: 600 }}>
+                Pudami Stores · E-Commerce
+              </span>
+              <span className="font-mono text-accent" style={{ fontSize: "0.66rem" }}>
+                REDUX + JWT + STRIPE
+              </span>
+            </div>
+          </div>
         </div>
       );
     }
+
+    return (
+      <div className="project-visual-mockup project-visual-medical" aria-hidden="true">
+        <div className="mockup-chrome">
+          <div className="mockup-dots">
+            <span />
+            <span />
+            <span />
+          </div>
+          <span className="mockup-url">medstaff-portal.app</span>
+        </div>
+        <div className="mockup-canvas">
+          <div className="mockup-ui-row">
+            <div className="mockup-tile">
+              <span className="mockup-pill">RBAC</span>
+              <Users size={14} className="text-accent" />
+              <div className="mockup-bar" />
+              <div className="mockup-bar mockup-bar-short" />
+            </div>
+            <div className="mockup-tile">
+              <span className="mockup-pill mockup-pill-indigo">Schedule</span>
+              <CalendarClock size={14} className="text-accent" />
+              <div className="mockup-bar" />
+              <div className="mockup-bar mockup-bar-short" />
+            </div>
+            <div className="mockup-tile">
+              <span className="mockup-pill">EHR View</span>
+              <Stethoscope size={14} className="text-accent" />
+              <div className="mockup-bar" />
+              <div className="mockup-bar mockup-bar-short" />
+            </div>
+          </div>
+          <div className="mockup-caption-bar">
+            <span className="font-mono" style={{ fontSize: "0.7rem", color: "var(--text-primary)", fontWeight: 600 }}>
+              Medical Staff · Hospital Portal
+            </span>
+            <span className="font-mono text-accent" style={{ fontSize: "0.66rem" }}>
+              ROLE ROUTER + AXIOS
+            </span>
+          </div>
+        </div>
+      </div>
+    );
   };
 
   return (
@@ -70,36 +154,32 @@ export const Projects: React.FC<ProjectsProps> = ({ selectedProject, setSelected
 
         <div className="project-grid">
           {projects.map((project, index) => (
-            <motion.div
+            <motion.article
               key={project.id}
               className="premium-card project-card"
               onClick={() => setSelectedProject(project)}
-              initial={{ opacity: 0, y: 30 }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSelectedProject(project);
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-label={`Explore case study for ${project.title}`}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
             >
-              {/* Project Mockup Visual */}
-              <div className={`project-visual-mockup ${project.id === "pudami-stores" ? "project-visual-pudami" : "project-visual-medical"}`}>
-                <div className="project-visual-grid"></div>
-                <div className="project-visual-content">
-                  {getMockupContent(project.imageMockup)}
-                </div>
-              </div>
+              {renderMockupPreview(project.imageMockup)}
 
               <div className="project-card-header">
-                <span className="font-mono text-accent" style={{ fontSize: "0.8rem" }}>
-                  {project.subtitle.toUpperCase()}
-                </span>
-                <h3 style={{ fontSize: "1.5rem", fontWeight: 800, margin: "2px 0 8px 0" }}>
-                  {project.title}
-                </h3>
-                <p style={{ fontSize: "0.95rem", lineHeight: 1.5, margin: 0 }}>
-                  {project.description}
-                </p>
+                <span className="project-card-kicker">{project.subtitle.toUpperCase()}</span>
+                <h3 className="project-card-title">{project.title}</h3>
+                <p className="project-card-desc">{project.description}</p>
               </div>
 
-              {/* Tech Badges */}
               <div className="project-card-tech">
                 {project.tech.slice(0, 5).map((techItem) => (
                   <span key={techItem} className="badge badge-outline font-mono">
@@ -113,22 +193,11 @@ export const Projects: React.FC<ProjectsProps> = ({ selectedProject, setSelected
                 )}
               </div>
 
-              {/* Read More Link */}
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "4px",
-                  marginTop: "1.25rem",
-                  color: "#ffffff",
-                  fontWeight: 600,
-                  fontSize: "0.9rem"
-                }}
-              >
+              <div className="project-card-footer">
                 <span>Explore Case Study</span>
-                <ArrowRight size={14} className="project-arrow" style={{ transition: "transform 0.2s" }} />
+                <ArrowRight size={16} className="project-arrow" aria-hidden="true" />
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
 
@@ -145,152 +214,151 @@ export const Projects: React.FC<ProjectsProps> = ({ selectedProject, setSelected
             >
               <motion.div
                 className="modal-content"
-                initial={{ scale: 0.95, y: 15 }}
-                animate={{ scale: 1, y: 0 }}
-                exit={{ scale: 0.95, y: 15 }}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="modal-project-title"
+                initial={{ scale: 0.97, y: 12, opacity: 0 }}
+                animate={{ scale: 1, y: 0, opacity: 1 }}
+                exit={{ scale: 0.97, y: 12, opacity: 0 }}
+                transition={{ duration: 0.2 }}
                 onClick={(e) => e.stopPropagation()}
               >
-                {/* Close Button */}
-                <button className="modal-close" onClick={() => setSelectedProject(null)}>
-                  <X size={18} />
-                </button>
-
-                <div className="modal-body">
-
-                {/* Header */}
-                <div className="modal-header">
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", marginBottom: "8px" }}>
-                    <span className="font-mono text-accent" style={{ fontSize: "0.85rem", fontWeight: 600 }}>
-                      {selectedProject.role.toUpperCase()}
-                    </span>
-                    <span className="badge badge-outline font-mono" style={{ borderColor: "rgba(6, 182, 212, 0.3)", color: "var(--accent-cyan)" }}>
+                <div className="modal-topbar">
+                  <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexWrap: "wrap" }}>
+                    <span className="badge badge-outline font-mono" style={{ borderColor: "rgba(34, 211, 238, 0.35)", color: "var(--accent-primary)" }}>
                       CASE STUDY
                     </span>
+                    <span className="font-mono text-muted" style={{ fontSize: "0.78rem" }}>
+                      {selectedProject.role.toUpperCase()}
+                    </span>
                   </div>
-                  <h2 style={{ fontSize: "1.8rem", fontWeight: 800, margin: "6px 0 8px 0", color: "#ffffff" }}>
-                    {selectedProject.title}
-                  </h2>
-                  <p style={{ fontSize: "1.05rem", lineHeight: 1.5, margin: 0, color: "var(--text-secondary)", marginBottom: "1.5rem" }}>
-                    {selectedProject.subtitle}
-                  </p>
-
-                  {/* Project Mockup Visual */}
-                  <div className={`project-visual-mockup ${selectedProject.id === "pudami-stores" ? "project-visual-pudami" : "project-visual-medical"}`} style={{ height: "240px", marginBottom: "1.5rem" }}>
-                    <div className="project-visual-grid"></div>
-                    <div className="project-visual-content">
-                      {getMockupContent(selectedProject.imageMockup)}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Tech Badges */}
-                <div className="modal-section">
-                  <div className="modal-section-title">
-                    <Code2 size={16} /> Stack Details
-                  </div>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
-                    {selectedProject.tech.map((t) => (
-                      <span key={t} className="badge badge-outline font-mono" style={{ background: "var(--bg-secondary)" }}>
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Grid Content */}
-                <div className="grid-cols-2">
-                  <div className="modal-section">
-                    <div className="modal-section-title">
-                      <Layout size={16} /> Key Features
-                    </div>
-                    <ul className="timeline-bullets" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                      {selectedProject.features.map((feature, fIdx) => (
-                        <li key={fIdx} style={{ fontSize: "0.9rem" }}>{feature}</li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="modal-section">
-                    <div className="modal-section-title">
-                      <Cpu size={16} /> My Contributions
-                    </div>
-                    <ul className="timeline-bullets" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                      {selectedProject.contributions.map((contribution, cIdx) => (
-                        <li key={cIdx} style={{ fontSize: "0.9rem" }}>{contribution}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Architecture Highlights */}
-                <div className="modal-section">
-                  <div className="modal-section-title">
-                    <Sparkles size={16} /> Architectural Highlights
-                  </div>
-                  <div className="modal-highlight-grid">
-                    {selectedProject.highlights.map((h, hIdx) => (
-                      <div key={hIdx} className="premium-card" style={{ background: "var(--bg-secondary)", padding: "1rem" }}>
-                        <h4 style={{ fontSize: "1rem", fontWeight: 700, marginBottom: "4px" }}>
-                          {h.title}
-                        </h4>
-                        <p style={{ fontSize: "0.85rem", margin: 0, lineHeight: 1.4 }}>
-                          {h.desc}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Challenges & Performance */}
-                <div className="grid-cols-2">
-                  <div className="modal-section">
-                    <div className="modal-section-title">
-                      <AlertTriangle size={16} /> Key Engineering Challenges
-                    </div>
-                    <p style={{ fontSize: "0.9rem", lineHeight: 1.5, margin: 0 }}>
-                      {selectedProject.challenges}
-                    </p>
-                  </div>
-
-                  <div className="modal-section">
-                    <div className="modal-section-title">
-                      <ShieldCheck size={16} /> Performance Considerations
-                    </div>
-                    <p style={{ fontSize: "0.9rem", lineHeight: 1.5, margin: 0 }}>
-                      {selectedProject.performance}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Case Links */}
-                <div style={{ display: "flex", gap: "1rem", borderTop: "1px solid var(--border-color)", paddingTop: "var(--spacing-md)" }}>
-                  <a
-                    href={selectedProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-primary font-mono"
-                    style={{ fontSize: "0.85rem" }}
+                  <button
+                    type="button"
+                    className="modal-close"
+                    onClick={() => setSelectedProject(null)}
+                    aria-label="Close case study modal"
                   >
-                    <Github size={14} /> Repository Link
-                  </a>
-                  {selectedProject.demoUrl && (
+                    <X size={18} aria-hidden="true" />
+                  </button>
+                </div>
+
+                <div className="modal-body">
+                  <div className="modal-header">
+                    <h2 id="modal-project-title" className="modal-title">
+                      {selectedProject.title}
+                    </h2>
+                    <p className="modal-subtitle">{selectedProject.subtitle}</p>
+                    <div style={{ marginTop: "var(--space-2)" }}>
+                      {renderMockupPreview(selectedProject.imageMockup)}
+                    </div>
+                  </div>
+
+                  <div className="modal-section">
+                    <div className="modal-section-title">
+                      <Code2 size={16} aria-hidden="true" /> Stack Details
+                    </div>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)" }}>
+                      {selectedProject.tech.map((t) => (
+                        <span key={t} className="badge badge-outline font-mono">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid-cols-2">
+                    <div className="modal-section">
+                      <div className="modal-section-title">
+                        <Layout size={16} aria-hidden="true" /> Key Features
+                      </div>
+                      <ul className="timeline-bullets">
+                        {selectedProject.features.map((feature, fIdx) => (
+                          <li key={fIdx}>{feature}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="modal-section">
+                      <div className="modal-section-title">
+                        <Cpu size={16} aria-hidden="true" /> My Contributions
+                      </div>
+                      <ul className="timeline-bullets">
+                        {selectedProject.contributions.map((contribution, cIdx) => (
+                          <li key={cIdx}>{contribution}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="modal-section">
+                    <div className="modal-section-title">
+                      <Sparkles size={16} aria-hidden="true" /> Architectural Highlights
+                    </div>
+                    <div className="modal-highlight-grid">
+                      {selectedProject.highlights.map((h, hIdx) => (
+                        <div
+                          key={hIdx}
+                          style={{
+                            background: "var(--bg-surface-elevated)",
+                            border: "1px solid var(--border-subtle)",
+                            borderRadius: "var(--radius-md)",
+                            padding: "var(--space-4)",
+                          }}
+                        >
+                          <h3 style={{ fontSize: "0.975rem", fontWeight: 700, marginBottom: "0.35rem" }}>
+                            {h.title}
+                          </h3>
+                          <p style={{ fontSize: "0.875rem", lineHeight: 1.55 }}>{h.desc}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="grid-cols-2">
+                    <div className="modal-section">
+                      <div className="modal-section-title">
+                        <AlertTriangle size={16} aria-hidden="true" /> Key Engineering Challenges
+                      </div>
+                      <p style={{ fontSize: "0.925rem", lineHeight: 1.6 }}>
+                        {selectedProject.challenges}
+                      </p>
+                    </div>
+
+                    <div className="modal-section">
+                      <div className="modal-section-title">
+                        <ShieldCheck size={16} aria-hidden="true" /> Performance Considerations
+                      </div>
+                      <p style={{ fontSize: "0.925rem", lineHeight: 1.6 }}>
+                        {selectedProject.performance}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="modal-actions">
                     <a
-                      href={selectedProject.demoUrl}
+                      href={selectedProject.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-accent font-mono"
-                      style={{ fontSize: "0.85rem" }}
+                      className="btn btn-primary font-mono"
                     >
-                      <ExternalLink size={14} /> Launch Live Demo
+                      <Github size={15} aria-hidden="true" /> Repository Link
                     </a>
-                  )}
+                    {selectedProject.demoUrl && (
+                      <a
+                        href={selectedProject.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-secondary font-mono"
+                      >
+                        <ExternalLink size={15} aria-hidden="true" /> Launch Live Demo
+                      </a>
+                    )}
+                  </div>
                 </div>
-
-              </div>
+              </motion.div>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

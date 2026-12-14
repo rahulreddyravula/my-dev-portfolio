@@ -1,13 +1,16 @@
 export const validateContactInput = (req, res, next) => {
-  let { name, email, subject, message } = req.body;
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
 
-  // Trim inputs and fallback to empty string if not a string
-  name = typeof name === 'string' ? name.trim() : '';
-  email = typeof email === 'string' ? email.trim() : '';
-  subject = typeof subject === 'string' ? subject.trim() : '';
-  message = typeof message === 'string' ? message.trim() : '';
+  // Allow honeypot requests to pass through to controller for silent bot trapping
+  if (typeof body.website === 'string' && body.website.trim().length > 0) {
+    return next();
+  }
 
-  // Validation checks
+  const name = typeof body.name === 'string' ? body.name.trim() : '';
+  const email = typeof body.email === 'string' ? body.email.trim() : '';
+  const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
+  const message = typeof body.message === 'string' ? body.message.trim() : '';
+
   if (!name) {
     return res.status(400).json({ success: false, message: 'Name is required.' });
   }
@@ -18,7 +21,7 @@ export const validateContactInput = (req, res, next) => {
   if (!email) {
     return res.status(400).json({ success: false, message: 'Email address is required.' });
   }
-  // Validate email against regex
+
   const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   if (!emailRegex.test(email)) {
     return res.status(400).json({ success: false, message: 'Please enter a valid email address.' });
@@ -41,7 +44,6 @@ export const validateContactInput = (req, res, next) => {
     return res.status(400).json({ success: false, message: 'Message cannot exceed 2000 characters.' });
   }
 
-  // Update req.body with trimmed values
   req.body.name = name;
   req.body.email = email;
   req.body.subject = subject;

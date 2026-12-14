@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { MotionConfig, motion, useScroll, useSpring } from "framer-motion";
 import Navbar from "./components/Navbar/Navbar";
 import Hero from "./components/Hero/Hero";
 import About from "./components/About/About";
@@ -17,6 +17,20 @@ import Loading from "./components/Loading/Loading";
 import Terminal from "./components/Terminal/Terminal";
 import type { Project } from "./data/portfolioData";
 
+const SECTION_NAV_MAP: Array<{ id: string; navId: string }> = [
+  { id: "hero", navId: "hero" },
+  { id: "about", navId: "about" },
+  { id: "skills", navId: "skills" },
+  { id: "experience", navId: "experience" },
+  { id: "projects", navId: "projects" },
+  { id: "architecture", navId: "projects" },
+  { id: "performance", navId: "projects" },
+  { id: "education", navId: "education" },
+  { id: "certifications", navId: "certifications" },
+  { id: "achievements", navId: "certifications" },
+  { id: "contact", navId: "contact" },
+];
+
 function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [terminalOpen, setTerminalOpen] = useState(false);
@@ -24,58 +38,74 @@ function App() {
   const [activeSection, setActiveSection] = useState("hero");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  // Scroll Progress Tracker
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
+    stiffness: 120,
     damping: 30,
-    restDelta: 0.001
+    restDelta: 0.001,
   });
 
-  // Track cursor position for the premium mouse lighting spotlight
+  // Throttled cursor spotlight and card glow tracking (desktop pointer devices only)
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      document.documentElement.style.setProperty("--spotlight-x", `${e.clientX}px`);
-      document.documentElement.style.setProperty("--spotlight-y", `${e.clientY}px`);
-      
-      // Update hover coordinates on premium cards
-      const cards = document.querySelectorAll(".premium-card");
-      cards.forEach((card) => {
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
+    let rafId = 0;
+    let lastX = -300;
+    let lastY = -300;
+
+    const updateSpotlight = () => {
+      rafId = 0;
+      document.documentElement.style.setProperty("--spotlight-x", `${lastX}px`);
+      document.documentElement.style.setProperty("--spotlight-y", `${lastY}px`);
+
+      const target = document.elementFromPoint(lastX, lastY);
+      const card = target?.closest(".premium-card") as HTMLElement | null;
+      if (card) {
         const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        (card as HTMLElement).style.setProperty("--mouse-x", `${x}px`);
-        (card as HTMLElement).style.setProperty("--mouse-y", `${y}px`);
-      });
+        card.style.setProperty("--mouse-x", `${lastX - rect.left}px`);
+        card.style.setProperty("--mouse-y", `${lastY - rect.top}px`);
+      }
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+    const handleMouseMove = (e: MouseEvent) => {
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateSpotlight);
+      }
+    };
+
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   // Track active section for navigation highlighting
   useEffect(() => {
     if (isLoading) return;
 
-    const sections = ["hero", "about", "skills", "experience", "projects", "education", "certifications", "contact"];
-    
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 200; // Offset for navbar height
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+        setActiveSection("contact");
+        return;
+      }
 
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
-            break;
-          }
+      const scrollPosition = window.scrollY + 180;
+
+      for (let i = SECTION_NAV_MAP.length - 1; i >= 0; i--) {
+        const { id, navId } = SECTION_NAV_MAP[i];
+        const el = document.getElementById(id);
+        if (el && scrollPosition >= el.offsetTop) {
+          setActiveSection(navId);
+          break;
         }
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, [isLoading]);
 
@@ -86,29 +116,36 @@ function App() {
       const nextClicks = prev + 1;
       if (nextClicks >= 5) {
         setTerminalOpen(true);
-        return 0; // Reset counter
+        return 0;
       }
       return nextClicks;
     });
   };
 
   if (isLoading) {
-    return <Loading onComplete={() => setIsLoading(false)} />;
+    return (
+      <MotionConfig reducedMotion="user">
+        <Loading onComplete={() => setIsLoading(false)} />
+      </MotionConfig>
+    );
   }
 
   return (
-    <>
-      {/* Top Reading Scroll Indicator */}
-      <motion.div className="scroll-progress-bar" style={{ scaleX }} />
+    <MotionConfig reducedMotion="user">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
 
-      {/* Mouse cursor interactive lighting spotlight effect */}
-      <div className="bg-spotlight" />
+      <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />
+      <div className="bg-spotlight" aria-hidden="true" />
 
-      {/* Floating navigation panel */}
-      <Navbar onLogoClick={handleLogoClick} activeSection={activeSection} onNavLinkClick={() => setSelectedProject(null)} />
+      <Navbar
+        onLogoClick={handleLogoClick}
+        activeSection={activeSection}
+        onNavLinkClick={() => setSelectedProject(null)}
+      />
 
-      {/* Core sections */}
-      <main style={{ position: "relative" }}>
+      <main id="main-content" style={{ position: "relative" }}>
         <Hero />
         <About />
         <Skills />
@@ -122,12 +159,10 @@ function App() {
         <Contact />
       </main>
 
-      {/* Footer */}
       <Footer onLogoClick={handleLogoClick} />
 
-      {/* CLI Developer Terminal console */}
       <Terminal isOpen={terminalOpen} onClose={() => setTerminalOpen(false)} />
-    </>
+    </MotionConfig>
   );
 }
 

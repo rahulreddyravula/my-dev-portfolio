@@ -5,17 +5,16 @@ import { SectionHeader } from "../UI/SectionHeader";
 import { achievementsList } from "../../data/portfolioData";
 
 export const Achievements: React.FC = () => {
-  // Map icons dynamically to make things visually beautiful
   const getIcon = (index: number) => {
     switch (index % 4) {
       case 0:
-        return <TrendingUp size={16} />;
+        return <TrendingUp size={18} aria-hidden="true" />;
       case 1:
-        return <Cpu size={16} />;
+        return <Cpu size={18} aria-hidden="true" />;
       case 2:
-        return <Award size={16} />;
+        return <Award size={18} aria-hidden="true" />;
       default:
-        return <CheckCircle2 size={16} />;
+        return <CheckCircle2 size={18} aria-hidden="true" />;
     }
   };
 
@@ -28,48 +27,19 @@ export const Achievements: React.FC = () => {
           subtitle="Key project deliveries, architectural improvements, and corporate milestones."
         />
 
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr",
-            gap: "var(--spacing-md)"
-          }}
-        >
+        <div className="achievements-grid">
           {achievementsList.map((ach, idx) => (
-            <motion.div
+            <motion.article
               key={idx}
-              className="premium-card"
-              initial={{ opacity: 0, x: -10 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.4, delay: idx * 0.04 }}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "1.25rem",
-                padding: "1rem var(--spacing-lg)",
-                background: "var(--bg-secondary)",
-                borderLeft: "4px solid var(--accent-cyan)"
-              }}
+              className="premium-card achievement-card"
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.35, delay: idx * 0.04 }}
             >
-              <div
-                className="contact-icon-wrapper"
-                style={{
-                  color: "var(--accent-cyan)",
-                  width: "36px",
-                  height: "36px",
-                  borderRadius: "6px",
-                  background: "var(--bg-tertiary)",
-                  flexShrink: 0
-                }}
-              >
-                {getIcon(idx)}
-              </div>
-
-              <p style={{ margin: 0, fontSize: "1rem", color: "#ffffff", fontWeight: 500, lineHeight: 1.4 }}>
-                {ach}
-              </p>
-            </motion.div>
+              <div className="icon-tile">{getIcon(idx)}</div>
+              <p className="achievement-text">{ach}</p>
+            </motion.article>
           ))}
         </div>
       </div>

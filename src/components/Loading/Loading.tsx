@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 
 interface LoadingProps {
@@ -6,65 +6,48 @@ interface LoadingProps {
 }
 
 export const Loading: React.FC<LoadingProps> = ({ onComplete }) => {
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timeoutMs = prefersReducedMotion ? 50 : 700;
+    const timer = window.setTimeout(onComplete, timeoutMs);
+    return () => window.clearTimeout(timer);
+  }, [onComplete]);
+
   return (
     <motion.div
       className="loading-screen"
       initial={{ opacity: 1 }}
       animate={{ opacity: 0 }}
-      transition={{ duration: 0.6, delay: 2.2, ease: "easeInOut" }}
-      onAnimationComplete={onComplete}
+      transition={{ duration: 0.25, delay: 0.45, ease: "easeOut" }}
+      role="status"
+      aria-label="Loading portfolio"
     >
-      <div className="loading-logo-orbit">
-        <div className="loading-logo-dot"></div>
-        <motion.div
-          className="loading-logo-text font-mono"
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        >
-          RR
-        </motion.div>
+      <div className="loading-logo-orbit" aria-hidden="true">
+        <div className="loading-logo-dot" />
+        <span className="loading-logo-text text-gradient">RR</span>
       </div>
 
-      <motion.div
-        style={{ textAlign: "center", marginTop: "1rem" }}
-        initial={{ y: 20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-      >
-        <h2 style={{ fontSize: "1.2rem", fontWeight: 700, letterSpacing: "0.2em", margin: 0 }}>
+      <div style={{ textAlign: "center" }}>
+        <p style={{ fontSize: "1rem", fontWeight: 700, letterSpacing: "0.18em", color: "var(--text-primary)" }}>
           RAVULA RAHUL REDDY
-        </h2>
-        <p className="font-mono text-accent" style={{ fontSize: "0.8rem", letterSpacing: "0.1em", marginTop: "0.25rem" }}>
+        </p>
+        <p className="font-mono text-accent" style={{ fontSize: "0.78rem", letterSpacing: "0.08em", marginTop: "0.25rem" }}>
           // React.js Frontend Developer
         </p>
-      </motion.div>
+      </div>
 
-      <motion.div
-        style={{
-          width: "100px",
-          height: "2px",
-          background: "var(--border-color)",
-          position: "relative",
-          marginTop: "1.5rem",
-          overflow: "hidden",
-          borderRadius: "1px"
-        }}
-      >
+      <div className="loading-progress-track" aria-hidden="true">
         <motion.div
           style={{
             position: "absolute",
-            top: 0,
-            left: 0,
-            height: "100%",
-            width: "100%",
+            inset: 0,
             background: "var(--accent-gradient)",
           }}
-          initial={{ left: "-100%" }}
-          animate={{ left: "100%" }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+          initial={{ x: "-100%" }}
+          animate={{ x: "0%" }}
+          transition={{ duration: 0.45, ease: "easeOut" }}
         />
-      </motion.div>
+      </div>
     </motion.div>
   );
 };

@@ -16,61 +16,36 @@ export const Certifications: React.FC = () => {
 
         <div className="about-grid">
           {certifications.map((cert, idx) => (
-            <motion.div
-              key={idx}
-              className="premium-card"
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.5, delay: idx * 0.05 }}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "0.5rem",
-                background: "var(--bg-secondary)",
-                border: "1px solid var(--border-color)",
-                justifyContent: "space-between"
-              }}
+            <motion.article
+              key={`${cert.name}-${idx}`}
+              className="premium-card cert-card"
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.4, delay: idx * 0.05 }}
             >
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                <div
-                  className="contact-icon-wrapper"
-                  style={{
-                    color: "var(--accent-cyan)",
-                    width: "40px",
-                    height: "40px",
-                    borderRadius: "8px",
-                    background: "var(--bg-tertiary)"
-                  }}
-                >
-                  <Award size={18} />
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
+                <div className="icon-tile">
+                  <Award size={18} aria-hidden="true" />
                 </div>
 
-                <h3 style={{ fontSize: "1.1rem", fontWeight: 700, margin: "4px 0 0 0" }}>
-                  {cert.name}
-                </h3>
-                <p className="font-mono text-accent" style={{ fontSize: "0.75rem", margin: 0 }}>
+                <h3 style={{ fontSize: "1.1rem", fontWeight: 700 }}>{cert.name}</h3>
+                <p className="font-mono text-accent" style={{ fontSize: "0.75rem" }}>
                   ISSUED BY // {cert.issuer.toUpperCase()}
                 </p>
               </div>
 
               {cert.topics && (
-                <div
-                  style={{
-                    marginTop: "0.75rem",
-                    paddingTop: "0.5rem",
-                    borderTop: "1px solid var(--border-color)"
-                  }}
-                >
-                  <span className="font-mono text-muted" style={{ fontSize: "0.7rem", display: "block", marginBottom: "4px" }}>
-                    SKILLSETS COVERED:
+                <div className="cert-topics">
+                  <span className="font-mono text-muted" style={{ fontSize: "0.7rem" }}>
+                    SKILLSETS COVERED
                   </span>
-                  <span className="badge badge-outline font-mono" style={{ fontSize: "0.7rem", background: "var(--bg-tertiary)" }}>
+                  <span className="badge badge-outline font-mono" style={{ width: "fit-content" }}>
                     {cert.topics}
                   </span>
                 </div>
               )}
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>

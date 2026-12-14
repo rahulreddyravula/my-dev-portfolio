@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import Contact from '../models/Contact.js';
 import { sendContactEmail, sendConfirmationEmail } from '../services/emailService.js';
 
@@ -11,10 +12,9 @@ export const createContact = async (req, res, next) => {
     // 1. Honeypot spam protection
     if (website) {
       console.log('Spam attempt blocked silently via honeypot.');
-      // Return 201 Created to deceive spam bots
       return res.status(201).json({
         success: true,
-        message: 'Message sent successfully.'
+        message: 'Message sent successfully.',
       });
     }
 
@@ -25,34 +25,29 @@ export const createContact = async (req, res, next) => {
 
     if (recentSubmissions.has(submissionKey)) {
       const lastTime = recentSubmissions.get(submissionKey);
-      if (now - lastTime < 60000) { // 60-second window
+      if (now - lastTime < 60000) {
         return res.status(409).json({
           success: false,
-          message: 'Duplicate submission detected. Please wait a minute before submitting again.'
+          message: 'Duplicate submission detected. Please wait a minute before submitting again.',
         });
       }
     }
-    
-    // Store/update submission timestamp
-    recentSubmissions.set(submissionKey, now);
 
-    // Clean up from memory after 1 minute
+    recentSubmissions.set(submissionKey, now);
     setTimeout(() => {
       recentSubmissions.delete(submissionKey);
     }, 60000);
 
-    // 3. Save contact message to MongoDB
-    const contact = new Contact({
-      name,
-      email,
-      subject,
-      message
-    });
+    // 3. Save contact message to MongoDB when connected (do not block email delivery if DB is offline)
+    if (mongoose.connection.readyState === 1) {
+      const contact = new Contact({ name, email, subject, message });
+      const savedContact = await contact.save();
+      console.log(`✅ [MongoDB] Contact message saved successfully with ID: ${savedContact._id} from email: ${email}`);
+    } else {
+      console.warn('⚠️ [MongoDB] Database not connected; skipping persistence and proceeding with email delivery.');
+    }
 
-    const savedContact = await contact.save();
-    console.log(`✅ [MongoDB] Contact message saved successfully with ID: ${savedContact._id} from email: ${email}`);
-
-    // 4. Send email notification to ravularahulreddy2002@gmail.com (asynchronous/non-blocking for UI responsiveness)
+    // 4. Send email notification (non-blocking for UI responsiveness)
     sendContactEmail({ name, email, subject, message }).catch((err) => {
       console.error('Error in sendContactEmail execution:', err);
     });
@@ -64,10 +59,9 @@ export const createContact = async (req, res, next) => {
 
     return res.status(201).json({
       success: true,
-      message: 'Thank you! Your message has been sent and saved successfully.'
+      message: 'Thank you! Your message has been sent and saved successfully.',
     });
   } catch (error) {
     next(error);
   }
 };
-

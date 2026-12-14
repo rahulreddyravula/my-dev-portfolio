@@ -6,6 +6,9 @@ import { skillCategories } from "../../data/portfolioData";
 export const Skills: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>(skillCategories[0].category);
 
+  const activeSkills =
+    skillCategories.find((cat) => cat.category === activeCategory)?.skills ?? [];
+
   return (
     <section className="portfolio-section" id="skills">
       <div className="section-container">
@@ -15,56 +18,57 @@ export const Skills: React.FC = () => {
           subtitle="Modern tools and languages I specialize in to build high-performance applications."
         />
 
-        <div className="premium-card" style={{ padding: "var(--spacing-lg)" }}>
-          {/* Tab Buttons */}
-          <div className="skills-tab-buttons">
-            {skillCategories.map((cat) => (
-              <button
-                key={cat.category}
-                className={`skills-tab-btn font-mono ${activeCategory === cat.category ? "active" : ""}`}
-                onClick={() => setActiveCategory(cat.category)}
-              >
-                {cat.category.toUpperCase()}
-              </button>
-            ))}
+        <div className="premium-card static-card skills-panel">
+          <div
+            className="skills-tab-buttons"
+            role="tablist"
+            aria-label="Technical skill categories"
+          >
+            {skillCategories.map((cat) => {
+              const isActive = activeCategory === cat.category;
+              return (
+                <button
+                  key={cat.category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls={`skills-panel-${cat.category}`}
+                  id={`skills-tab-${cat.category}`}
+                  className={`skills-tab-btn ${isActive ? "active" : ""}`}
+                  onClick={() => setActiveCategory(cat.category)}
+                >
+                  {cat.category}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Tab Content */}
-          <div style={{ minHeight: "180px", position: "relative" }}>
+          <div
+            className="skills-tab-panel"
+            role="tabpanel"
+            id={`skills-panel-${activeCategory}`}
+            aria-labelledby={`skills-tab-${activeCategory}`}
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeCategory}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2 }}
                 className="skills-tab-content"
               >
-                {skillCategories
-                  .find((cat) => cat.category === activeCategory)
-                  ?.skills.map((skill, index) => (
-                    <motion.div
-                      key={skill}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.3, delay: index * 0.03 }}
-                      className="premium-card"
-                      style={{
-                        background: "var(--bg-tertiary)",
-                        padding: "0.85rem",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        textAlign: "center",
-                        fontSize: "0.95rem",
-                        fontWeight: 600,
-                        borderRadius: "8px",
-                        border: "1px solid rgba(255, 255, 255, 0.05)"
-                      }}
-                    >
-                      <span className="font-mono">{skill}</span>
-                    </motion.div>
-                  ))}
+                {activeSkills.map((skill, index) => (
+                  <motion.div
+                    key={skill}
+                    initial={{ opacity: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.22, delay: index * 0.025 }}
+                    className="skill-chip-card"
+                  >
+                    {skill}
+                  </motion.div>
+                ))}
               </motion.div>
             </AnimatePresence>
           </div>

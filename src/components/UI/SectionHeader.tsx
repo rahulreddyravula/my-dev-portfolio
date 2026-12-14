@@ -20,20 +20,14 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       className={`section-header-container ${
         isCenter ? "align-center" : "align-left"
       }`}
-      style={{ marginBottom: "var(--spacing-xl)" }}
     >
-      <div className="section-meta font-mono text-accent">
-        <span className="section-number">// {number}.</span>
-      </div>
-      <h2 className="section-title text-display">
-        {title}
-      </h2>
-      {subtitle && (
-        <p className="section-subtitle text-muted">
-          {subtitle}
-        </p>
-      )}
-      <div className={`section-divider ${isCenter ? "mx-auto" : ""}`} />
+      <span className="section-eyebrow">
+        <span>{number}</span>
+        <span aria-hidden="true">/</span>
+        <span>SECTION</span>
+      </span>
+      <h2 className="section-title">{title}</h2>
+      {subtitle && <p className="section-subtitle">{subtitle}</p>}
     </div>
   );
 };

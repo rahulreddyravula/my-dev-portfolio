@@ -13,15 +13,25 @@ export interface ContactResponse {
   message: string;
 }
 
+class ContactApiError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = 'ContactApiError';
+    this.status = status;
+  }
+}
+
 const RECIPIENT_EMAIL = 'ravularahulreddy2002@gmail.com';
 
 /**
  * Submits the contact form data.
- * 1. Attempts to submit to the /api/contact endpoint (Local Express backend or Vercel Serverless Function).
- * 2. If the API endpoint is unavailable, automatically falls back to direct cloud delivery.
+ * 1. Attempts to submit to /api/contact (Local Express backend or Vercel Serverless Function).
+ * 2. Preserves client/rate-limit errors (400, 409, 429) without bypassing backend protections.
+ * 3. Falls back to direct cloud delivery only when the API endpoint itself is unreachable.
  */
 export const submitContactForm = async (data: ContactFormData): Promise<ContactResponse> => {
-  // If honeypot filled by a spam bot, silently return success
   if (data.website) {
     return {
       success: true,
@@ -35,7 +45,6 @@ export const submitContactForm = async (data: ContactFormData): Promise<ContactR
   const configuredApiUrl = import.meta.env.VITE_API_BASE_URL;
   const apiUrl = configuredApiUrl || (isLocalhost ? 'http://localhost:5000' : '');
 
-  // 1. Try API Endpoint (/api/contact) - works in local Express & Vercel Serverless
   try {
     const response = await fetch(`${apiUrl}/api/contact`, {
       method: 'POST',
@@ -46,32 +55,29 @@ export const submitContactForm = async (data: ContactFormData): Promise<ContactR
     });
 
     if (response.ok) {
-      const result = await response.json();
-      return result;
-    } else if (response.status === 400 || response.status === 409) {
-      const result = await response.json();
-      throw new Error(result.message || 'Please check your inputs and try again.');
+      return (await response.json()) as ContactResponse;
     }
-  } catch (err: any) {
-    if (
-      err.message &&
-      (err.message.includes('required') ||
-        err.message.includes('characters') ||
-        err.message.includes('valid email') ||
-        err.message.includes('Duplicate'))
-    ) {
+
+    if (response.status === 400 || response.status === 409 || response.status === 429) {
+      const result = await response.json().catch(() => ({}));
+      throw new ContactApiError(
+        result.message || 'Please check your inputs and try again.',
+        response.status
+      );
+    }
+  } catch (err: unknown) {
+    if (err instanceof ContactApiError) {
       throw err;
     }
     console.warn('API endpoint unavailable, falling back to direct cloud delivery:', err);
   }
 
-  // 2. Direct Cloud Delivery Fallback
   try {
     const fallbackResponse = await fetch(`https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Accept': 'application/json',
+        Accept: 'application/json',
       },
       body: JSON.stringify({
         name: data.name,
@@ -85,12 +91,13 @@ export const submitContactForm = async (data: ContactFormData): Promise<ContactR
       }),
     });
 
-    const fallbackResult = await fallbackResponse.json();
+    const fallbackResult = await fallbackResponse.json().catch(() => ({}));
 
     if (
-      fallbackResult.success === 'true' ||
-      fallbackResult.success === true ||
-      (fallbackResult.message && fallbackResult.message.includes('Activation'))
+      fallbackResponse.ok &&
+      (fallbackResult.success === 'true' ||
+        fallbackResult.success === true ||
+        (typeof fallbackResult.message === 'string' && fallbackResult.message.includes('Activation')))
     ) {
       return {
         success: true,
@@ -99,7 +106,7 @@ export const submitContactForm = async (data: ContactFormData): Promise<ContactR
     }
 
     throw new Error(fallbackResult.message || 'Unable to send message.');
-  } catch (cloudErr: any) {
+  } catch (cloudErr: unknown) {
     console.error('Direct email delivery error:', cloudErr);
     throw new Error('Unable to send your message right now. Please try again or email directly.');
   }
