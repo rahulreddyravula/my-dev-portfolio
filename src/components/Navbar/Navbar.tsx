@@ -47,6 +47,25 @@ export const Navbar: React.FC<NavbarProps> = ({
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const copyTimerRef = useRef<number | null>(null);
   const wasOpenRef = useRef(false);
+  const closedByDesktopResizeRef = useRef(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+    const handleBreakpointChange = (e: MediaQueryListEvent | MediaQueryList) => {
+      if (e.matches) {
+        setIsMobileMenuOpen((prev) => {
+          if (prev) {
+            closedByDesktopResizeRef.current = true;
+          }
+          return false;
+        });
+      }
+    };
+
+    handleBreakpointChange(mediaQuery);
+    mediaQuery.addEventListener("change", handleBreakpointChange);
+    return () => mediaQuery.removeEventListener("change", handleBreakpointChange);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,6 +79,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   useEffect(() => {
     if (isMobileMenuOpen) {
+      closedByDesktopResizeRef.current = false;
       document.documentElement.classList.add("drawer-open");
       document.body.classList.add("drawer-open");
       wasOpenRef.current = true;
@@ -67,10 +87,11 @@ export const Navbar: React.FC<NavbarProps> = ({
     } else {
       document.documentElement.classList.remove("drawer-open");
       document.body.classList.remove("drawer-open");
-      if (wasOpenRef.current) {
-        wasOpenRef.current = false;
+      if (wasOpenRef.current && !closedByDesktopResizeRef.current) {
         menuButtonRef.current?.focus();
       }
+      wasOpenRef.current = false;
+      closedByDesktopResizeRef.current = false;
     }
     return () => {
       document.documentElement.classList.remove("drawer-open");

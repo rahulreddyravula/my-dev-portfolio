@@ -696,8 +696,14 @@ p {
 }
 
 @media (min-width: 1024px) {
-  .mobile-menu-btn {
+  .mobile-menu-btn,
+  .mobile-nav-backdrop {
     display: none;
+  }
+
+  html.drawer-open,
+  body.drawer-open {
+    overflow-y: auto;
   }
 }
 
