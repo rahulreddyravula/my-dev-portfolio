@@ -43,9 +43,9 @@ export const About: React.FC = () => {
       <div className="section-container">
         <SectionHeader
           number="01"
-          eyebrowLabel="Philosophy"
-          title="Turning ideas into scalable interfaces."
-          subtitle="A look into my professional background and engineering philosophy."
+          eyebrowLabel="About"
+          title="Frontend Engineer building fast, resilient, accessible products."
+          subtitle="React.js developer with 2+ years of experience crafting scalable, accessible, high-throughput web interfaces."
         />
 
         <div className="about-layout">

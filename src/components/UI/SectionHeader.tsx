@@ -25,7 +25,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
     >
       <div className="section-eyebrow">
         <span className="section-eyebrow-num">{number}</span>
-        <span className="section-eyebrow-rule" aria-hidden="true" />
+        <span className="section-eyebrow-slash" aria-hidden="true">//</span>
         <span className="section-eyebrow-label">{eyebrowLabel ?? "Overview"}</span>
       </div>
       <h2 className="section-title">{title}</h2>
